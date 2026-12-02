@@ -68,6 +68,12 @@ Files: *_methods_auto.go *_dbusutil.go *_gen.go grub_theme/themetxt/grub_theme.p
 Copyright: UnionTech Software Technology Co., Ltd.
 License: GPL-3.0-or-later
 
+Files: wayland/core/wayland-client-protocol.go
+Copyright: 2008-2011 Kristian Høgsberg
+           2010-2011 Intel Corporation
+           2012-2013 Collabora, Ltd.
+License: MIT
+
 # go vendor dir
 Files: vendor/*
 Copyright: UnionTech Software Technology Co., Ltd.
