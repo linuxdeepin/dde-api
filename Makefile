@@ -38,7 +38,10 @@ TESTS = \
 	${GOPKG_PREFIX}/sound-theme-player \
 	${GOPKG_PREFIX}/soundutils \
 	${GOPKG_PREFIX}/userenv \
-	${GOPKG_PREFIX}/validator
+	${GOPKG_PREFIX}/validator \
+	${GOPKG_PREFIX}/cmd/go-wayland-scanner \
+	${GOPKG_PREFIX}/wayland \
+	${GOPKG_PREFIX}/wayland/core
 
 LIBRARIES = \
     dxinput \
@@ -52,6 +55,7 @@ LIBRARIES = \
     inhibit_hint \
     powersupply \
     polkit \
+    wayland \
 
 ININSTALLS = \
     ${LIBRARIES} \
@@ -130,7 +134,7 @@ endif
 	cp -R misc/icons/* ${DESTDIR}${PREFIX}/share/icons/hicolor
 
 build-dev: prepare
-	${GOBUILD} $(addprefix ${GOPKG_PREFIX}/, ${LIBRARIES})
+	${GOBUILD} $(addprefix ${GOPKG_PREFIX}/, ${LIBRARIES}) ${GOPKG_PREFIX}/wayland/core
 
 install/lib/%:
 	mkdir -pv ${DESTDIR}${GOSITE_DIR}/src/${GOPKG_PREFIX}
