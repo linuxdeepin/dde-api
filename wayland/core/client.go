@@ -24,11 +24,29 @@ func Connect(ctx context.Context) (*Display, error) {
 	}
 	Register(conn)
 	d := &Display{WlDisplay: WlDisplay{root}, Conn: conn}
-	d.OnError(func(_ *wayland.Object, code uint32, message string) {
-		d.protocolError = fmt.Errorf("Wayland protocol error %d: %s", code, message)
-	})
-	d.OnDeleteId(conn.DeleteID)
+	d.OnError(nil)
+	d.OnDeleteId(nil)
 	return d, nil
+}
+
+// OnError sets the user listener without replacing protocol error reporting.
+func (d *Display) OnError(h func(*wayland.Object, uint32, string)) {
+	d.WlDisplay.OnError(func(obj *wayland.Object, code uint32, message string) {
+		d.protocolError = fmt.Errorf("Wayland protocol error %d: %s", code, message)
+		if h != nil {
+			h(obj, code, message)
+		}
+	})
+}
+
+// OnDeleteId sets the user listener without replacing object ID recycling.
+func (d *Display) OnDeleteId(h func(uint32)) {
+	d.WlDisplay.OnDeleteId(func(id uint32) {
+		d.Conn.DeleteID(id)
+		if h != nil {
+			h(id)
+		}
+	})
 }
 
 func (d *Display) Dispatch() error {
