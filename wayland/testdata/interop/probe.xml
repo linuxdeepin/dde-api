@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-FileCopyrightText: 2026 UnionTech Software Technology Co., Ltd. -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<protocol name="dde_go_probe">
+  <interface name="dde_go_probe" version="2">
+    <enum name="flags" bitfield="true">
+      <entry name="first" value="1"/>
+      <entry name="last" value="0x80000000"/>
+    </enum>
+    <request name="destroy" type="destructor"/>
+    <request name="make_child">
+      <arg name="id" type="new_id" interface="dde_go_probe_child"/>
+    </request>
+    <request name="send_values" since="2">
+      <arg name="signed_value" type="int"/>
+      <arg name="flags" type="uint" enum="flags"/>
+      <arg name="fraction" type="fixed"/>
+      <arg name="text" type="string"/>
+      <arg name="optional" type="string" allow-null="true"/>
+      <arg name="data" type="array"/>
+      <arg name="child" type="object" interface="dde_go_probe_child"/>
+      <arg name="maybe_child" type="object" interface="dde_go_probe_child" allow-null="true"/>
+      <arg name="file" type="fd"/>
+    </request>
+    <event name="values" since="2">
+      <arg name="signed_value" type="int"/>
+      <arg name="flags" type="uint" enum="flags"/>
+      <arg name="fraction" type="fixed"/>
+      <arg name="text" type="string"/>
+      <arg name="optional" type="string" allow-null="true"/>
+      <arg name="data" type="array"/>
+      <arg name="child" type="object" interface="dde_go_probe_child"/>
+      <arg name="maybe_child" type="object" interface="dde_go_probe_child" allow-null="true"/>
+      <arg name="file" type="fd"/>
+    </event>
+    <event name="child_created" since="2">
+      <arg name="id" type="new_id" interface="dde_go_probe_child"/>
+    </event>
+  </interface>
+  <interface name="dde_go_probe_child" version="1">
+    <request name="destroy" type="destructor"/>
+    <request name="exchange_fd">
+      <arg name="file" type="fd"/>
+    </request>
+    <event name="child_file">
+      <arg name="file" type="fd"/>
+    </event>
+  </interface>
+</protocol>
