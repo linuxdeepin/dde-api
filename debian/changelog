@@ -1,3 +1,9 @@
+dde-api (6.0.49.1) unstable; urgency=medium
+
+  * chore: rebuild for CVE-2026-56852
+
+ -- xujin <xujin@uniontech.com>  Wed, 16 Dec 2026 11:43:04 +0800
+
 dde-api (6.0.49) unstable; urgency=medium
 
   * fix(language_support): batch package queries per call
